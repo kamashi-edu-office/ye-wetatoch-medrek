@@ -25,18 +25,15 @@ input,textarea{width:100%;padding:12px;margin:8px 0 15px;border-radius:8px;borde
 </style>
 </head>
 <body>
-
 <div class="header">
   <h2>🚀 የወጣቶች የፈጠራ መድረክ</h2>
   <p id="user-greeting" style="font-size:13px;color:#aaa">እንኳን በደህና መጡ!</p>
 </div>
-
 <div class="tabs">
   <button class="tab-btn active" onclick="openTab('mystery', this)">🎙️ 1. ምስጢር</button>
   <button class="tab-btn" onclick="openTab('barter', this)">🤝 2. ክህሎት</button>
   <button class="tab-btn" onclick="openTab('capsule', this)">⏳ 3. ካፕሱል</button>
 </div>
-
 <div id="mystery" class="section active">
   <h3>🎙️ የድምፅ ምስጢር እና ቪዲዮ</h3>
   <div class="media-grid">
@@ -48,7 +45,6 @@ input,textarea{width:100%;padding:12px;margin:8px 0 15px;border-radius:8px;borde
   <button type="button" class="action-btn" onclick="postDirectly('mystery')">ለሁሉም ወጣቶች ልቀቅ 🚀</button>
   <div id="status-mystery" class="status-box"></div>
 </div>
-
 <div id="barter" class="section">
   <h3>🤝 የክህሎት ልውውጥ</h3>
   <input type="text" id="offer-skill" placeholder="ማስተማር የምችለው ክህሎት...">
@@ -56,7 +52,6 @@ input,textarea{width:100%;padding:12px;margin:8px 0 15px;border-radius:8px;borde
   <button type="button" class="action-btn" onclick="postDirectly('barter')">የክህሎት ጥያቄውን ልቀቅ 🤝</button>
   <div id="status-barter" class="status-box"></div>
 </div>
-
 <div id="capsule" class="section">
   <h3>⏳ የወደፊት የጊዜ ካፕሱል</h3>
   <textarea id="capsule-msg" rows="3" placeholder="ለወደፊት እራስዎ የሚያስተላልፉት መልዕክት..."></textarea>
@@ -64,9 +59,7 @@ input,textarea{width:100%;padding:12px;margin:8px 0 15px;border-radius:8px;borde
   <button type="button" class="action-btn" onclick="postDirectly('capsule')">ካፕሱሉን ቆልፍ 🔒</button>
   <div id="status-capsule" class="status-box"></div>
 </div>
-
 <a href="https://t.me" class="feed-btn">📺 የተጋሩትን ድምፆችን እና ቪዲዮዎችን ይመልከቱ</a>
-
 <script>
 const BOT_TOKEN = "9121286572:AAGSHH0A4yIQiCqJNjgXGFaGrwZFhGJesGw";
 const CHANNEL = "@wetatoch_medrek_feed";
