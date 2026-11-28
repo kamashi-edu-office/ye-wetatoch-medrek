@@ -1,263 +1,177 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>የወጣቶች የፈጠራ መድረክ</title>
-    <script src="https://telegram.org"></script>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--tg-theme-bg-color, #121212);
-            color: var(--tg-theme-text-color, #ffffff);
-            margin: 0;
-            padding: 15px;
-        }
-        .header { text-align: center; margin-bottom: 18px; }
-        .tabs {
-            display: flex;
-            justify-content: space-between;
-            background: #222;
-            border-radius: 10px;
-            padding: 5px;
-            margin-bottom: 18px;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 10px 5px;
-            border: none;
-            background: transparent;
-            color: #aaa;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-        .tab-btn.active { background: #0088cc; color: #fff; }
-        .section { display: none; background: #1e1e1e; padding: 15px; border-radius: 12px; }
-        .section.active { display: block; }
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0 15px 0;
-            border-radius: 8px;
-            border: 1px solid #333;
-            background: #2c2c2c;
-            color: #fff;
-            box-sizing: border-box;
-            font-size: 14px;
-        }
-        .action-btn {
-            width: 100%;
-            padding: 13px;
-            background: #0088cc;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 5px;
-        }
-        .media-grid {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        .voice-btn {
-            flex: 1;
-            padding: 12px;
-            background: #28a745;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            text-align: center;
-        }
-        .voice-btn.recording {
-            background: #dc3545;
-            animation: pulse 1s infinite;
-        }
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.6; }
-            100% { opacity: 1; }
-        }
-        .video-btn {
-            flex: 1;
-            padding: 12px;
-            background: #e67e22;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            text-align: center;
-        }
-        .feed-btn {
-            display: block;
-            text-align: center;
-            width: 100%;
-            padding: 13px;
-            background: #333;
-            color: #4da6ff;
-            border: 1px solid #4da6ff;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            text-decoration: none;
-            margin-top: 20px;
-            box-sizing: border-box;
-        }
-        .status-box {
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 12px;
-            font-size: 13px;
-            display: none;
-        }
-        #media-preview {
-            margin-bottom: 12px;
-            display: none;
-            background: #2a2a2a;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 13px;
-            color: #a3f7a3;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>የወጣቶች የፈጠራ መድረክ</title>
+<script src="https://telegram.org"></script>
+<style>
+body{font-family:sans-serif;background:#121212;color:#fff;margin:0;padding:15px}
+.header{text-align:center;margin-bottom:15px}
+.tabs{display:flex;background:#222;border-radius:10px;padding:5px;margin-bottom:15px}
+.tab-btn{flex:1;padding:10px 5px;border:none;background:transparent;color:#aaa;font-weight:bold;border-radius:8px;cursor:pointer;font-size:13px}
+.tab-btn.active{background:#0088cc;color:#fff}
+.section{display:none;background:#1e1e1e;padding:15px;border-radius:12px}
+.section.active{display:block}
+input,textarea{width:100%;padding:12px;margin:8px 0 15px;border-radius:8px;border:1px solid #333;background:#2c2c2c;color:#fff;box-sizing:border-box;font-size:14px}
+.action-btn{width:100%;padding:13px;background:#0088cc;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
+.media-grid{display:flex;gap:10px;margin-bottom:12px}
+.voice-btn{flex:1;padding:12px;background:#28a745;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;text-align:center}
+.voice-btn.recording{background:#dc3545}
+.video-btn{flex:1;padding:12px;background:#e67e22;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;text-align:center}
+.feed-btn{display:block;text-align:center;width:100%;padding:13px;background:#333;color:#4da6ff;border:1px solid #4da6ff;border-radius:8px;font-size:15px;font-weight:bold;text-decoration:none;margin-top:20px;box-sizing:border-box}
+.status-box{padding:12px;border-radius:8px;margin-top:12px;font-size:13px;display:none}
+#media-preview{margin-bottom:12px;display:none;background:#2a2a2a;padding:10px;border-radius:8px;font-size:13px;color:#a3f7a3}
+</style>
 </head>
 <body>
 
-    <div class="header">
-        <h2>🚀 የወጣቶች የፈጠራ መድረክ</h2>
-        <p id="user-greeting" style="font-size: 13px; color: #aaa;">እንኳን በደህና መጡ!</p>
-    </div>
+<div class="header">
+  <h2>🚀 የወጣቶች የፈጠራ መድረክ</h2>
+  <p id="user-greeting" style="font-size:13px;color:#aaa">እንኳን በደህና መጡ!</p>
+</div>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('mystery', this)">🎙️ 1. ምስጢር</button>
-        <button class="tab-btn" onclick="openTab('barter', this)">🤝 2. ክህሎት</button>
-        <button class="tab-btn" onclick="openTab('capsule', this)">⏳ 3. ካፕሱል</button>
-    </div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('mystery', this)">🎙️ 1. ምስጢር</button>
+  <button class="tab-btn" onclick="openTab('barter', this)">🤝 2. ክህሎት</button>
+  <button class="tab-btn" onclick="openTab('capsule', this)">⏳ 3. ካፕሱል</button>
+</div>
 
-    <div id="mystery" class="section active">
-        <h3>🎙️ የድምፅ ምስጢር እና ቪዲዮ</h3>
-        <p style="font-size: 13px; color: #ccc;">ድምፅ ይቅዱ፣ ቪዲዮ ይምረጡ ወይም እንቆቅልሽዎን በጽሁፍ ይልቀቁ።</p>
-        
-        <div class="media-grid">
-            <button type="button" id="record-btn" class="voice-btn" onclick="toggleRecording()">🎙️ ድምፅ ቅዳ</button>
-            <label class="video-btn">
-                🎥 ቪዲዮ ምረጥ/ቅረጽ
-                <input type="file" id="video-input" accept="video/*" style="display:none;" onchange="handleVideoSelect(this)">
-            </label>
-        </div>
+<div id="mystery" class="section active">
+  <h3>🎙️ የድምፅ ምስጢር እና ቪዲዮ</h3>
+  <div class="media-grid">
+    <button type="button" id="record-btn" class="voice-btn" onclick="toggleRecording()">🎙️ ድምፅ ቅዳ</button>
+    <label class="video-btn">🎥 ቪዲዮ ምረጥ<input type="file" id="video-input" accept="video/*" style="display:none" onchange="handleVideoSelect(this)"></label>
+  </div>
+  <div id="media-preview"></div>
+  <textarea id="mystery-text" rows="3" placeholder="እንቆቅልሽዎን ወይም ሀሳብዎን እዚህ ይጻፉ..."></textarea>
+  <button type="button" class="action-btn" onclick="postDirectly('mystery')">ለሁሉም ወጣቶች ልቀቅ 🚀</button>
+  <div id="status-mystery" class="status-box"></div>
+</div>
 
-        <div id="media-preview"></div>
-        
-        <textarea id="mystery-text" rows="3" placeholder="እንቆቅልሽዎን ወይም አዲስ ሀሳብዎን እዚህ ይጻፉ..."></textarea>
-        <button type="button" class="action-btn" onclick="postDirectly('mystery')">ለሁሉም ወጣቶች ልቀቅ 🚀</button>
-        <div id="status-mystery" class="status-box"></div>
-    </div>
+<div id="barter" class="section">
+  <h3>🤝 የክህሎት ልውውጥ</h3>
+  <input type="text" id="offer-skill" placeholder="ማስተማር የምችለው ክህሎት...">
+  <input type="text" id="want-skill" placeholder="መማር የምፈልገው ክህሎት...">
+  <button type="button" class="action-btn" onclick="postDirectly('barter')">የክህሎት ጥያቄውን ልቀቅ 🤝</button>
+  <div id="status-barter" class="status-box"></div>
+</div>
 
-    <div id="barter" class="section">
-        <h3>🤝 የክህሎት ልውውጥ (Skill Barter)</h3>
-        <p style="font-size: 13px; color: #ccc;">ያለ ገንዘብ እውቀት ይለዋወጡ። ጥያቄዎ በቀጥታ ለሁሉም ይፖሰታል።</p>
-        <label style="font-size:13px;">እኔ ማስተማር የምችለው ክህሎት፡</label>
-        <input type="text" id="offer-skill" placeholder="ለምሳሌ፡ ፎቶ ኤዲቲንግ፣ እንግሊዝኛ...">
-        <label style="font-size:13px;">መማር የምፈልገው ክህሎት፡</label>
-        <input type="text" id="want-skill" placeholder="ለምሳሌ፡ ኮዲንግ፣ ግራፊክ ዲዛይን...">
-        <button type="button" class="action-btn" onclick="postDirectly('barter')">የክህሎት ጥያቄውን ልቀቅ 🤝</button>
-        <div id="status-barter" class="status-box"></div>
-    </div>
+<div id="capsule" class="section">
+  <h3>⏳ የወደፊት የጊዜ ካፕሱል</h3>
+  <textarea id="capsule-msg" rows="3" placeholder="ለወደፊት እራስዎ የሚያስተላልፉት መልዕክት..."></textarea>
+  <input type="date" id="capsule-date">
+  <button type="button" class="action-btn" onclick="postDirectly('capsule')">ካፕሱሉን ቆልፍ 🔒</button>
+  <div id="status-capsule" class="status-box"></div>
+</div>
 
-    <div id="capsule" class="section">
-        <h3>⏳ የወደፊት የጊዜ ካፕሱል</h3>
-        <p style="font-size: 13px; color: #ccc;">ለወደፊት እራስዎ መልዕክት አስቀምጠው ይቆልፉ።</p>
-        <textarea id="capsule-msg" rows="3" placeholder="ለወደፊት እራስዎ የሚያስተላልፉት መልዕክት..."></textarea>
-        <label style="font-size:13px;">መልዕክቱ የሚከፈትበት ቀን፡</label>
-        <input type="date" id="capsule-date">
-        <button type="button" class="action-btn" onclick="postDirectly('capsule')">ካፕሱሉን ቆልፍ 🔒</button>
-        <div id="status-capsule" class="status-box"></div>
-    </div>
+<a href="https://t.me" class="feed-btn">📺 የተጋሩትን ድምፆችን እና ቪዲዮዎችን ይመልከቱ</a>
 
-    <a href="https://t.me" class="feed-btn">📺 የተጋሩትን ድምፆችን እና ቪዲዮዎችን ይመልከቱ</a>
+<script>
+const BOT_TOKEN = "9121286572:AAGSHH0A4yIQiCqJNjgXGFaGrwZFhGJesGw";
+const CHANNEL = "@wetatoch_medrek_feed";
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+if (tg) { tg.ready(); tg.expand(); }
 
-    <script>
-        const BOT_TOKEN = "9121286572:AAGSHH0A4yIQiCqJNjgXGFaGrwZFhGJesGw"; 
-        const CHANNEL_USERNAME = "wetatoch_medrek_feed"; 
+let selectedFile = null, mediaType = null, recorder = null, chunks = [], recording = false;
+let userName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.first_name : "ወጣት";
+if (userName !== "ወጣት") document.getElementById('user-greeting').innerText = `እንኳን በደህና መጡ፣ ${userName}!`;
 
-        const tg = window.Telegram ? window.Telegram.WebApp : null;
-        if (tg) {
-            tg.ready();
-            tg.expand();
-        }
+function openTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
 
-        let selectedFile = null;
-        let selectedMediaType = null;
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let isRecording = false;
+async function toggleRecording() {
+  const btn = document.getElementById('record-btn'), prev = document.getElementById('media-preview');
+  if (!recording) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recorder = new MediaRecorder(stream);
+      chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        selectedFile = new File([new Blob(chunks, { type: 'audio/ogg' })], "voice.ogg", { type: 'audio/ogg' });
+        mediaType = 'audio';
+        prev.style.display = "block";
+        prev.innerHTML = `🎙️ <b>ድምፅ ተቀድቷል!</b> <span style="color:#ff7777;float:right;cursor:pointer" onclick="clearMedia()">[✖]</span>`;
+        stream.getTracks().forEach(t => t.stop());
+      };
+      recorder.start(); recording = true; btn.classList.add('recording'); btn.innerText = "⏹️ አቁም";
+    } catch (e) { alert("ማይክሮፎን መክፈት አልተቻለም።"); }
+  } else {
+    recorder.stop(); recording = false; btn.classList.remove('recording'); btn.innerText = "🎙️ ድምፅ ቅዳ";
+  }
+}
 
-        let userName = "ወጣት";
-        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-            userName = tg.initDataUnsafe.user.first_name;
-            if (tg.initDataUnsafe.user.username) {
-                userName += ` (@${tg.initDataUnsafe.user.username})`;
-            }
-            document.getElementById('user-greeting').innerText = `እንኳን በደህና መጡ፣ ${tg.initDataUnsafe.user.first_name}!`;
-        }
+function handleVideoSelect(input) {
+  if (input.files && input.files) {
+    selectedFile = input.files; mediaType = 'video';
+    const prev = document.getElementById('media-preview');
+    prev.style.display = "block";
+    prev.innerHTML = `🎥 <b>${selectedFile.name}</b> <span style="color:#ff7777;float:right;cursor:pointer" onclick="clearMedia()">[✖]</span>`;
+  }
+}
 
-        function openTab(tabId, btnElement) {
-            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btnElement.classList.add('active');
-        }
+function clearMedia() {
+  selectedFile = null; mediaType = null;
+  document.getElementById('video-input').value = '';
+  document.getElementById('media-preview').style.display = 'none';
+}
 
-        async function toggleRecording() {
-            const btn = document.getElementById('record-btn');
-            const preview = document.getElementById('media-preview');
+async function postDirectly(type) {
+  const box = document.getElementById(`status-${type}`);
+  box.style.display = "block"; box.style.background = "#333"; box.style.color = "#fff";
+  box.innerText = "⏳ እየተላከ ነው...";
 
-            if (!isRecording) {
-                try {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    mediaRecorder = new MediaRecorder(stream);
-                    audioChunks = [];
+  try {
+    if (type === 'mystery' && selectedFile) {
+      const cap = document.getElementById('mystery-text').value.trim();
+      const fd = new FormData();
+      fd.append("chat_id", CHANNEL);
+      fd.append("caption", cap ? `🎙️ <b>አዲስ ምስጢር</b>\n\n${cap}` : "🎙️ <b>አዲስ የድምፅ/ቪዲዮ ምስጢር</b>");
+      fd.append("parse_mode", "HTML");
+      fd.append(mediaType === 'audio' ? "voice" : "video", selectedFile);
 
-                    mediaRecorder.ondataavailable = event => {
-                        if (event.data.size > 0) audioChunks.push(event.data);
-                    };
+      const res = await fetch(`https://telegram.org{BOT_TOKEN}/${mediaType === 'audio' ? 'sendVoice' : 'sendVideo'}`, { method: "POST", body: fd });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.description);
+      clearMedia(); document.getElementById('mystery-text').value = '';
+      box.style.background = "#264d26"; box.style.color = "#a3f7a3"; box.innerText = "✅ ተልኳል!";
+      return;
+    }
 
-                    mediaRecorder.onstop = () => {
-                        const audioBlob = new Blob(audioChunks, { type: 'audio/ogg; codecs=opus' });
-                        selectedFile = new File([audioBlob], "voice_mystery.ogg", { type: 'audio/ogg' });
-                        selectedMediaType = 'audio';
-                        preview.style.display = "block";
-                        preview.innerHTML = `🎙️ <b>ድምፅ ተቀድቷል!</b> ለመልቀቅ ከታች ያለውን ሰማያዊ ቁልፍ ይጫኑ። <span style="color:#ff7777; cursor:pointer; float:right;" onclick="clearMedia()">[ሰርዝ ✖]</span>`;
-                        stream.getTracks().forEach(track => track.stop());
-                    };
+    let msg = "";
+    if (type === 'mystery') {
+      const t = document.getElementById('mystery-text').value.trim();
+      if (!t) { box.style.display = "none"; return alert("ጽሁፍ ይጻፉ ወይም ድምፅ/ቪዲዮ ይምረጡ!"); }
+      msg = `🎙️ <b>አዲስ ምስጢር</b>\n\n${t}`;
+    } else if (type === 'barter') {
+      const o = document.getElementById('offer-skill').value.trim(), w = document.getElementById('want-skill').value.trim();
+      if (!o || !w) { box.style.display = "none"; return alert("ሁለቱንም ክህሎቶች ይሙሉ!"); }
+      msg = `🤝 <b>የክህሎት ልውውጥ</b>\n\n✅ <b>ማስተማር የምችለው፦</b> ${o}\n📚 <b>መማር የምፈልገው፦</b> ${w}\n👤 <b>ላኪው፦</b> ${userName}`;
+    } else if (type === 'capsule') {
+      const m = document.getElementById('capsule-msg').value.trim(), d = document.getElementById('capsule-date').value;
+      if (!m || !d) { box.style.display = "none"; return alert("መልዕክቱን እና ቀኑን ይምረጡ!"); }
+      msg = `⏳ <b>የጊዜ ካፕሱል ተቆልፏል!</b>\n\n📅 <b>የሚከፈትበት ቀን፦</b> ${d}\n👤 <b>ባለቤት፦</b> ${userName}`;
+    }
 
-                    mediaRecorder.start();
-                    isRecording = true;
-                    btn.classList.add('recording');
-                    btn.innerText = "⏹️ መቅዳት አቁም";
-                } catch (err) {
-                    alert("ማይክሮፎን መክፈት አልተቻለም። እባክዎ የማይክሮፎን ፍቃድ ይስጡ።");
-                }
-            } else {
-                mediaRecorder.stop();
-                isRecording = false;
-                btn.classList.remove('recording');
-                btn.innerText = "🎙️ ድምፅ ቅዳ";
-            }
-        }
+    const res = await fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: CHANNEL, text: msg, parse_mode: "HTML" })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.description);
 
-        function handleVideoSelect(input) {
-            if (input.files && input.files[0]) {
-                selectedFile = input.files[0];
-                selectedMediaType = 'video';
-                const preview = document.getElementById('media-preview');
-                preview.style.display = "block";
+    document.querySelectorAll('textarea, input[type="text"]').forEach(e => e.value = '');
+    box.style.background = "#264d26"; box.style.color = "#a3f7a3"; box.innerText = "✅ በተሳካ ሁኔታ ወደ ቻናሉ ተልኳል!";
+  } catch (err) {
+    box.style.background = "#5c1e1e"; box.style.color = "#ff9999"; box.innerText = "❌ ስህተት፦ " + err.message;
+  }
+}
+</script>
+</body>
+</html>
