@@ -76,6 +76,15 @@
             cursor: pointer;
             text-align: center;
         }
+        .voice-btn.recording {
+            background: #dc3545;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
         .video-btn {
             flex: 1;
             padding: 12px;
@@ -99,7 +108,7 @@
             border-radius: 8px;
             font-size: 15px;
             font-weight: bold;
-            cursor: pointer;
+            text-decoration: none;
             margin-top: 20px;
             box-sizing: border-box;
         }
@@ -134,28 +143,27 @@
         <button class="tab-btn" onclick="openTab('capsule', this)">⏳ 3. ካፕሱል</button>
     </div>
 
+    <!-- ክፍል 1: የድምፅ ምስጢር፣ ቪዲዮ እና ጽሁፍ -->
     <div id="mystery" class="section active">
         <h3>🎙️ የድምፅ ምስጢር እና ቪዲዮ</h3>
-        <p style="font-size: 13px; color: #ccc;">ድምፅ ወይም ቪዲዮ ይቅረጹ፤ ወይም እንቆቅልሽዎን በጽሁፍ ይልቀቁ።</p>
+        <p style="font-size: 13px; color: #ccc;">ድምፅ ይቅዱ፣ ቪዲዮ ይምረጡ ወይም እንቆቅልሽዎን በጽሁፍ ይልቀቁ።</p>
         
         <div class="media-grid">
-            <label class="voice-btn">
-                🎙️ ድምፅ ቅዳ
-                <input type="file" id="audio-input" accept="audio/*" capture="microphone" style="display:none;" onchange="handleFileSelect(this, 'audio')">
-            </label>
+            <button type="button" id="record-btn" class="voice-btn" onclick="toggleRecording()">🎙️ ድምፅ ቅዳ</button>
             <label class="video-btn">
-                🎥 ቪዲዮ ቅረጽ
-                <input type="file" id="video-input" accept="video/*" capture="camcorder" style="display:none;" onchange="handleFileSelect(this, 'video')">
+                🎥 ቪዲዮ ምረጥ/ቅረጽ
+                <input type="file" id="video-input" accept="video/*" style="display:none;" onchange="handleVideoSelect(this)">
             </label>
         </div>
 
         <div id="media-preview"></div>
         
-        <textarea id="mystery-text" rows="3" placeholder="እንቆቅልሽዎን ወይም አዲስ ሀሳብዎን እዚህ ይጻፉ (አማራጭ)..."></textarea>
-        <button class="action-btn" onclick="postDirectly('mystery')">ለሁሉም ወጣቶች ልቀቅ 🚀</button>
+        <textarea id="mystery-text" rows="3" placeholder="እንቆቅልሽዎን ወይም አዲስ ሀሳብዎን እዚህ ይጻፉ..."></textarea>
+        <button type="button" class="action-btn" onclick="postDirectly('mystery')">ለሁሉም ወጣቶች ልቀቅ 🚀</button>
         <div id="status-mystery" class="status-box"></div>
     </div>
 
+    <!-- ክፍል 2: የክህሎት ልውውጥ -->
     <div id="barter" class="section">
         <h3>🤝 የክህሎት ልውውጥ (Skill Barter)</h3>
         <p style="font-size: 13px; color: #ccc;">ያለ ገንዘብ እውቀት ይለዋወጡ። ጥያቄዎ በቀጥታ ለሁሉም ይፖሰታል።</p>
@@ -163,35 +171,41 @@
         <input type="text" id="offer-skill" placeholder="ለምሳሌ፡ ፎቶ ኤዲቲንግ፣ እንግሊዝኛ...">
         <label style="font-size:13px;">መማር የምፈልገው ክህሎት፡</label>
         <input type="text" id="want-skill" placeholder="ለምሳሌ፡ ኮዲንግ፣ ግራፊክ ዲዛይን...">
-        <button class="action-btn" onclick="postDirectly('barter')">የክህሎት ጥያቄውን ልቀቅ 🤝</button>
+        <button type="button" class="action-btn" onclick="postDirectly('barter')">የክህሎት ጥያቄውን ልቀቅ 🤝</button>
         <div id="status-barter" class="status-box"></div>
     </div>
 
+    <!-- ክፍል 3: የትውልድ የጊዜ ካፕሱል -->
     <div id="capsule" class="section">
         <h3>⏳ የወደፊት የጊዜ ካፕሱል</h3>
         <p style="font-size: 13px; color: #ccc;">ለወደፊት እራስዎ መልዕክት አስቀምጠው ይቆልፉ።</p>
         <textarea id="capsule-msg" rows="3" placeholder="ለወደፊት እራስዎ የሚያስተላልፉት መልዕክት..."></textarea>
         <label style="font-size:13px;">መልዕክቱ የሚከፈትበት ቀን፡</label>
         <input type="date" id="capsule-date">
-        <button class="action-btn" onclick="postDirectly('capsule')">ካፕሱሉን ቆልፍ 🔒</button>
+        <button type="button" class="action-btn" onclick="postDirectly('capsule')">ካፕሱሉን ቆልፍ 🔒</button>
         <div id="status-capsule" class="status-box"></div>
     </div>
 
-    <button class="feed-btn" onclick="openChannel()">📺 የተጋሩትን ድምፆችን እና ቪዲዮዎችን ይመልከቱ</button>
+    <a href="https://t.me" class="feed-btn">📺 የተጋሩትን ድምፆችን እና ቪዲዮዎችን ይመልከቱ</a>
 
     <script>
         const BOT_TOKEN = "9121286572:AAGSHH0A4yIQiCqJNjgXGFaGrwZFhGJesGw"; 
         const CHANNEL_USERNAME = "wetatoch_medrek_feed"; 
 
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
+        const tg = window.Telegram ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
 
         let selectedFile = null;
         let selectedMediaType = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
 
         let userName = "ወጣት";
-        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
             userName = tg.initDataUnsafe.user.first_name;
             if (tg.initDataUnsafe.user.username) {
                 userName += ` (@${tg.initDataUnsafe.user.username})`;
@@ -206,60 +220,48 @@
             btnElement.classList.add('active');
         }
 
-        function openChannel() {
-            tg.openTelegramLink(`https://t.me{CHANNEL_USERNAME}`);
-        }
+        // በቀጥታ በማይክሮፎን ድምፅ መቅጃ
+        async function toggleRecording() {
+            const btn = document.getElementById('record-btn');
+            const preview = document.getElementById('media-preview');
 
-        function handleFileSelect(input, type) {
-            if (input.files && input.files[0]) {
-                selectedFile = input.files[0];
-                selectedMediaType = type;
-                const preview = document.getElementById('media-preview');
-                preview.style.display = "block";
-                const label = type === 'audio' ? '🎙️ ድምፅ ተዘጋጅቷል' : '🎥 ቪዲዮ ተዘጋጅቷል';
-                preview.innerHTML = `${label}: <b>${selectedFile.name}</b> <span style="color:#ff7777; cursor:pointer; float:right;" onclick="clearMedia()">[ሰርዝ ✖]</span>`;
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+
+                    mediaRecorder.ondataavailable = event => {
+                        if (event.data.size > 0) audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/ogg; codecs=opus' });
+                        selectedFile = new File([audioBlob], "voice_mystery.ogg", { type: 'audio/ogg' });
+                        selectedMediaType = 'audio';
+                        preview.style.display = "block";
+                        preview.innerHTML = `🎙️ <b>ድምፅ ተቀድቷል!</b> ለመልቀቅ ከታች ያለውን ሰማያዊ ቁልፍ ይጫኑ። <span style="color:#ff7777; cursor:pointer; float:right;" onclick="clearMedia()">[ሰርዝ ✖]</span>`;
+                        stream.getTracks().forEach(track => track.stop());
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    btn.classList.add('recording');
+                    btn.innerText = "⏹️ መቅዳት አቁም";
+                } catch (err) {
+                    alert("ማይክሮፎን መክፈት አልተቻለም። እባክዎ የማይክሮፎን ፍቃድ (Permission) ይስጡ።");
+                }
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                btn.classList.remove('recording');
+                btn.innerText = "🎙️ ድምፅ ቅዳ";
             }
         }
 
-        function clearMedia() {
-            selectedFile = null;
-            selectedMediaType = null;
-            document.getElementById('audio-input').value = '';
-            document.getElementById('video-input').value = '';
-            document.getElementById('media-preview').style.display = 'none';
-        }
-
-        async function postDirectly(type) {
-            let statusBox = document.getElementById(`status-${type}`);
-            statusBox.style.display = "block";
-            statusBox.style.background = "#333";
-            statusBox.style.color = "#fff";
-            statusBox.innerText = "⏳ እየተላከ ነው... እባክዎ ይጠብቁ";
-
-            try {
-                if (type === 'mystery' && selectedFile) {
-                    const captionText = document.getElementById('mystery-text').value.trim();
-                    const fullCaption = captionText 
-                        ? `🎙️ <b>አዲስ የድምፅ/ቪዲዮ ምስጢር</b>\n\n${captionText}` 
-                        : `🎙️ <b>አዲስ የድምፅ/ቪዲዮ ምስጢር</b>`;
-
-                    const formData = new FormData();
-                    formData.append("chat_id", `@${CHANNEL_USERNAME}`);
-                    formData.append("caption", fullCaption);
-                    formData.append("parse_mode", "HTML");
-
-                    let endpoint = "";
-                    if (selectedMediaType === 'audio') {
-                        formData.append("audio", selectedFile);
-                        endpoint = "sendAudio";
-                    } else {
-                        formData.append("video", selectedFile);
-                        endpoint = "sendVideo";
-                    }
-
-                    await fetch(`https://telegram.org{BOT_TOKEN}/${endpoint}`, {
-                        method: "POST",
-                        mode: "no-cors",
-                        body: formData
-                    });
-
+        // ቪዲዮ መምረጫ (ትክክለኛው input.files[0])
+        function handleVideoSelect(input) {
+            if (input.files && input.files[0]) {
+                selectedFile = input.files[0];
+                selectedMediaType = 'video';
+                const preview = document.getElementById('media-preview');
